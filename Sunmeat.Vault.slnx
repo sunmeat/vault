@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Sunmeat.Vault/Sunmeat.Vault.csproj" />
+  <Project Path="tests/Vault.Tests/Vault.Tests.csproj" />
+  <Project Path="examples/QuickStart/QuickStart.csproj" />
+  <Project Path="benchmarks/Vault.Benchmarks/Vault.Benchmarks.csproj" />
+</Solution>
