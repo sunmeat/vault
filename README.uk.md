@@ -45,7 +45,7 @@ finally
 ## API
 
 - `Vault.Encrypt` і `Vault.Decrypt` підтримують AES-256-GCM, ChaCha20-Poly1305 та додаткові автентифіковані дані.
-- `EncryptWithPassword` і `DecryptWithPassword` застосовують PBKDF2-HMAC-SHA-256.
+- `EncryptWithPassword` і `DecryptWithPassword` типово застосовують PBKDF2-HMAC-SHA-256 та підтримують Argon2id і PBKDF2-HMAC-SHA-512.
 - `Vault.Password.Hash` використовує Argon2id. `Verify` повідомляє, чи потрібно оновити хеш PBKDF2 після успішної перевірки.
 - `Vault.Hash`, `Vault.Kdf` та `Vault.Signatures` надають SHA-2, HMAC-SHA-256, HKDF-SHA-256, RSA-PSS і ECDSA.
 - `Vault.Hybrid` захищає дані тимчасовим ключем AES, загорнутим RSA-OAEP-SHA-256.

@@ -50,6 +50,17 @@ public sealed class VaultTests
         Assert.ThrowsAny<CryptographicException>(() => Vault.Decrypt(protectedBytes, key));
     }
 
+    [Theory]
+    [InlineData(VaultPasswordKdf.Argon2id)]
+    [InlineData(VaultPasswordKdf.Pbkdf2Sha512)]
+    public void PasswordEnvelopeStoresTheSelectedKdfProfile(VaultPasswordKdf kdf)
+    {
+        var envelope = Vault.EncryptWithPassword("some notes", "example only", "context", kdf: kdf);
+        Assert.Equal((byte)kdf, Convert.FromBase64String(envelope)[5]);
+        Assert.Equal("some notes", Vault.DecryptWithPassword(envelope, "example only", "context"));
+        Assert.ThrowsAny<CryptographicException>(() => Vault.DecryptWithPassword(envelope, "example only", "wrong"));
+    }
+
     [Fact]
     public void PasswordHashProfilesVerifyAndFlagMigration()
     {

@@ -31,8 +31,8 @@ password operations from a service.
 | --- | --- | --- |
 | Magic | 4 | ASCII SVL1 |
 | Algorithm | 1 | 1 for AES-256-GCM or 2 for ChaCha20-Poly1305 |
-| Key mode | 1 | 0 for supplied key or 1 for PBKDF2 |
-| Salt | 0 or 16 | Random salt for mode 1 |
+| Key mode | 1 | 0 for supplied key, 1 for PBKDF2-SHA-256, 2 for Argon2id, 3 for PBKDF2-SHA-512 |
+| Salt | 0 or 16 | Random salt for modes 1–3 |
 | Nonce | 12 | Independently generated random bytes |
 | Ciphertext | variable | At most 32 MiB |
 | Tag | 16 | AEAD authentication tag |
@@ -40,7 +40,9 @@ password operations from a service.
 The associated data passed to the cipher is the full header through the nonce,
 followed by the caller's associated data. The caller must supply the same data
 to decrypt. Mode 1 derives 32 bytes from the UTF-8 password with
-PBKDF2-HMAC-SHA-256 and 600,000 iterations. Text encryption encodes the envelope
+PBKDF2-HMAC-SHA-256 and 600,000 iterations. Mode 2 uses Argon2id with 64 MiB,
+three iterations and one lane. Mode 3 uses PBKDF2-HMAC-SHA-512 and 210,000
+iterations. Text encryption encodes the envelope
 as standard Base64. File operations use the domain `Sunmeat.Vault.File.v1` as
 associated data. The API buffers each file and limits it to 32 MiB. Manage key
 usage and rotate long-lived high-volume encryption keys well before 2^32

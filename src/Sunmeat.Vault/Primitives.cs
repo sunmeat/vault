@@ -50,11 +50,27 @@ public static partial class Vault
         }
     }
 
+    private static readonly object ArgonGate = new();
+
+    private static byte[] DeriveArgon2id(byte[] bytes, ReadOnlySpan<byte> salt)
+    {
+        lock (ArgonGate)
+        {
+            using var argon = new Argon2id(bytes)
+            {
+                Salt = salt.ToArray(),
+                MemorySize = 65_536,
+                Iterations = 3,
+                DegreeOfParallelism = 1
+            };
+            return argon.GetBytes(32);
+        }
+    }
+
     public static class Password
     {
         private const string ArgonProfile = "argon2id-v19-m65536-t3-p1";
         private const string PbkdfProfile = "pbkdf2-sha256-i600000";
-        private static readonly object ArgonGate = new();
 
         public static string Hash(string password) => Create(password, ArgonProfile);
         public static string HashPbkdf2(string password) => Create(password, PbkdfProfile);
@@ -109,17 +125,7 @@ public static partial class Vault
             {
                 if (profile == PbkdfProfile)
                     return Rfc2898DeriveBytes.Pbkdf2(bytes, salt, EncryptionIterations, HashAlgorithmName.SHA256, 32);
-                lock (ArgonGate)
-                {
-                    using var argon = new Argon2id(bytes)
-                    {
-                        Salt = salt.ToArray(),
-                        MemorySize = 65_536,
-                        Iterations = 3,
-                        DegreeOfParallelism = 1
-                    };
-                    return argon.GetBytes(32);
-                }
+                return DeriveArgon2id(bytes, salt);
             }
             finally
             {

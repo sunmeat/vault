@@ -45,7 +45,7 @@ finally
 ## API
 
 - `Vault.Encrypt` and `Vault.Decrypt` support AES-256-GCM, ChaCha20-Poly1305, and associated authenticated data.
-- `EncryptWithPassword` and `DecryptWithPassword` use PBKDF2-HMAC-SHA-256.
+- `EncryptWithPassword` and `DecryptWithPassword` default to PBKDF2-HMAC-SHA-256, with opt-in Argon2id and PBKDF2-HMAC-SHA-512.
 - `Vault.Password.Hash` uses Argon2id. `Verify` indicates whether a verified PBKDF2 hash needs migration.
 - `Vault.Hash`, `Vault.Kdf`, and `Vault.Signatures` provide SHA-2, HMAC-SHA-256, HKDF-SHA-256, RSA-PSS, and ECDSA.
 - `Vault.Hybrid` protects payloads with an ephemeral AES key wrapped using RSA-OAEP-SHA-256.
